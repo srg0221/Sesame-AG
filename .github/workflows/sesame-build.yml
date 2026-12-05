@@ -85,7 +85,7 @@ jobs:
           echo "tag=autobuild-$SHA" >> "$GITHUB_OUTPUT"
 
       # 使用自己的密钥签名
-            - name: Sign APK
+      - name: Sign APK
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
