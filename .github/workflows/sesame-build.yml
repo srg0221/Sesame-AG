@@ -104,6 +104,29 @@ jobs:
           test -x "$BT/zipalign"
           test -x "$BT/apksigner"
 
+                    # 检查 GitHub Secrets
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "ERROR: KEYSTORE_BASE64 is empty"
+            exit 1
+          fi
+
+          if [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "ERROR: KEYSTORE_PASSWORD is empty"
+            exit 1
+          fi
+
+          if [ -z "$KEY_ALIAS" ]; then
+            echo "ERROR: KEY_ALIAS is empty"
+            exit 1
+          fi
+
+          if [ -z "$KEY_PASSWORD" ]; then
+            echo "ERROR: KEY_PASSWORD is empty"
+            exit 1
+          fi
+
+          echo "All signing secrets are present."
+
           # 恢复签名文件
           echo "$KEYSTORE_BASE64" |
             base64 --decode > "$RUNNER_TEMP/sesame.jks"
