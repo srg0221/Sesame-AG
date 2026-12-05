@@ -42,18 +42,18 @@ jobs:
           packages: ""
 
       - name: Install Android SDK
-  shell: bash
-  run: |
-    set -euo pipefail
+        shell: bash
+        run: |
+         set -euo pipefail
 
-    sdkmanager --install \
-      "platform-tools" \
-      "platforms;android-37.0" \
-      "build-tools;37.0.0"
+         sdkmanager --install \
+          "platform-tools" \
+          "platforms;android-37.0" \
+          "build-tools;37.0.0"
 
-    set +o pipefail
-    yes | sdkmanager --licenses
-    set -o pipefail
+         set +o pipefail
+         yes | sdkmanager --licenses
+         set -o pipefail
 
       # 配置 Gradle
       - name: Setup Gradle
